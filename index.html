@@ -136,6 +136,17 @@
     .row{grid-template-columns:1fr}
     section{padding:56px 0}
   }
+  /* Floating "Join our online panel" link, bottom-right corner */
+  .panel-cta{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px;
+    background:var(--teal);color:#fff;text-decoration:none;font-family:var(--sans);font-weight:600;font-size:15px;
+    padding:12px 18px;border-radius:999px;border:2px solid #fff;box-shadow:0 6px 18px rgba(27,31,30,.18);transition:transform .15s,box-shadow .15s}
+  .panel-cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(27,31,30,.24)}
+  .panel-cta:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .panel-cta .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
+  @media print{.panel-cta{display:none}}
+  @media (max-width:600px){.panel-cta{right:12px;bottom:12px;font-size:14px;padding:10px 14px}footer{padding-bottom:72px}}
+  @media (prefers-reduced-motion:reduce){.panel-cta{transition:none}.panel-cta:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -358,5 +369,8 @@
   document.getElementById('yr').textContent=new Date().getFullYear();
 }
 </script>
+<a class="panel-cta" href="https://panel.datapulseadvisory.com/?src=website" rel="noopener">
+  <span class="dot" aria-hidden="true"></span>Join our online panel
+</a>
 </body>
 </html>
